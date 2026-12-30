@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KH–TC WorkFlow | Chọn phiên bản</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+      font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f3f5f9;color:#1d2433}
+    main{width:min(760px,100%);background:#fff;border:1px solid #dfe4ee;border-radius:18px;
+      padding:32px;box-shadow:0 12px 40px #1d243310}
+    h1{margin:0 0 8px;font-size:28px}
+    p{color:#687386;margin:0 0 24px}
+    .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    a{display:block;padding:20px;border:1px solid #dfe4ee;border-radius:12px;
+      text-decoration:none;color:#1d2433;transition:.15s}
+    a:hover{border-color:#2f6fdb;background:#f6f9ff;transform:translateY(-2px)}
+    strong{display:block;color:#1f4fb5;font-size:18px;margin-bottom:6px}
+    small{color:#687386}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>KH–TC WorkFlow</h1>
+    <p>Chọn phiên bản giao diện muốn mở.</p>
+    <section class="items">
+      <a href="/khtc-workflow/public/">
+        <strong>Phiên bản 1 · WorkFlow</strong>
+        <small>Giao diện WorkFlow đầy đủ chức năng thử nghiệm.</small>
+      </a>
+      <a href="/khtc-demo/">
+        <strong>Phiên bản 2 · Demo</strong>
+        <small>Giao diện demo để xem và so sánh.</small>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

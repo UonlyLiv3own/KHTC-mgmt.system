@@ -1,0 +1,22 @@
+.global{display:flex;align-items:center;position:relative;width:clamp(185px,18vw,325px)}
+.global input{width:100%;background:#f4f7fb;border-radius:24px;padding:10px 40px 10px 16px}
+.global button{position:absolute;right:6px;display:grid;place-items:center;width:32px;height:32px;color:#334d75;border:0;background:none;cursor:pointer}
+.draftBar{display:flex;align-items:center;justify-content:space-between;gap:9px;background:#edf7f4;color:#175d4b;padding:9px 12px;border-radius:9px;margin-bottom:12px;font-size:12px;flex:1 0 100%}
+.draftBar button{flex:none}
+.cmform{flex-wrap:wrap}
+.cmform .draftBar{margin:0}
+.cmform .mentionBox{order:4;width:100%}
+.mentionBox:not(:empty){background:white;border:1px solid #cddbec;border-radius:10px;max-height:164px;overflow:auto;box-shadow:0 5px 16px #1c355314}
+.mentionBox button,.mentionBox small{display:block;width:100%;text-align:left;border:none;padding:9px 13px;font:inherit;color:#284872;background:white}
+.mentionBox button:hover,.mentionBox button:first-child{background:#eef4ff;color:#174ab0}
+mark{background:#e8efff;color:#1a4bb8;border-radius:5px;padding:1px 3px}
+.composeBox .richText:empty:before{content:"Nhập nội dung, gõ @ để nhắc tên…"}
+.meeting summary{cursor:pointer;color:#213e68;font-weight:600}
+.meeting summary b{float:right;background:#e8efff;color:#174ab0;border-radius:9px;padding:1px 10px}
+.meeting[open] summary{margin-bottom:14px}
+.preview{max-height:65vh;overflow:auto;overflow-wrap:anywhere}
+.preview img{display:block;margin:auto}
+.preview iframe{display:block;width:100%;height:60vh;border:0}
+.preview .tbl th{position:sticky;top:0}
+@media(max-width:900px){.global{width:min(36vw,230px)}}
+@media(max-width:600px){.global{width:33px}.global input{padding:0;border-radius:50%;height:33px;color:transparent}.global input::placeholder{color:transparent}.global button{right:0;pointer-events:none}.global:focus-within{position:absolute;top:7px;left:8px;width:calc(100% - 16px);z-index:2}.global:focus-within input{height:42px;background:white;padding:8px 40px 8px 15px;border-radius:12px;color:var(--tx)}.global:focus-within button{pointer-events:auto}}

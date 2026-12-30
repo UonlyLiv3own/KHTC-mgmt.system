@@ -1,0 +1,5 @@
+@media(max-width:900px){
+ .burger{display:block}.side{position:fixed;left:-230px;top:48px;bottom:0;z-index:30;transition:left .2s;width:210px}.side.open{left:0;box-shadow:4px 0 20px #0003}
+ main{padding:12px}.grid2,.row2,.row3{grid-template-columns:1fr}.cards.c5,.cards.c4{grid-template-columns:repeat(2,1fr)}.top .me small{display:none}
+ .dl{grid-template-columns:110px 1fr}.cal-c{min-height:70px}.chip{font-size:10px}
+}

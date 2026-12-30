@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHTC – WorkFlow | Quản lý và theo dõi tiến độ công việc</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/mobile.css">
+<link rel="stylesheet" href="assets/css/giaingan.css">
+<link rel="stylesheet" href="assets/css/workspace.css">
+<link rel="stylesheet" href="assets/css/productivity.css">
+<link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body>
+<div id="login" class="login-wrap" hidden></div>
+<div id="app" hidden>
+  <header class="top">
+    <button aria-label="Mở trình đơn" class="burger" data-act="menu">☰</button>
+    <a class="brand" href="#/home">KHTC<b>·WorkFlow</b></a>
+    <div class="grow systemName">Hệ thống quản lý và theo dõi tiến độ công việc <span>Phòng Kế hoạch – Tài chính</span></div>
+    <form data-global class="global"><input id="globalQuery" aria-label="Tìm kiếm toàn hệ thống" name="q" maxlength="160" placeholder="Tìm kiếm · Ctrl K"><button aria-label="Tìm kiếm" title="Tìm kiếm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button></form>
+    <a class="bell" href="#/notifications" title="Thông báo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg><span id="bellcnt" hidden>0</span></a>
+    <details id="profile"><summary class="me" id="meinfo" aria-label="Menu tài khoản"></summary><div id="profileMenu"></div></details>
+    <aside id="urgentBox" hidden role="alert"></aside>
+  </header>
+  <div class="shell">
+    <nav class="side" id="side"></nav>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="toasts"></div>
+<script src="js/core/constants.js"></script>
+<script src="js/core/migrations.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/shared/files.js"></script>
+<script src="js/core/permissions.js"></script>
+<script src="js/core/deadlines.js"></script>
+<script src="js/shared/ui.js"></script>
+<script src="js/modules/tasks/create.js"></script>
+<script src="js/modules/reviews/rules.js"></script>
+<script src="js/modules/reviews/view.js"></script>
+<script src="js/modules/tasks/filters.js"></script>
+<script src="js/modules/tasks/detail.js"></script>
+<script src="js/modules/tasks/view.js"></script>
+<script src="js/modules/tasks/service.js"></script>
+<script src="js/modules/reviews/submit.js"></script>
+<script src="js/modules/tasks/requests.js"></script>
+<script src="js/modules/reviews/decision.js"></script>
+<script src="js/modules/tasks/manage.js"></script>
+<script src="js/modules/calendar/view.js"></script>
+<script src="js/modules/calendar/recurring.js"></script>
+<script src="js/modules/intake/rules.js"></script>
+<script src="js/modules/intake/receipt.js"></script>
+<script src="js/modules/intake/detail.js"></script>
+<script src="js/modules/intake/check.js"></script>
+<script src="js/modules/intake/view.js"></script>
+<script src="js/modules/intake/scan.js"></script>
+<script src="js/modules/handovers/service.js"></script>
+<script src="js/modules/intake/queue.js"></script>
+<script src="js/modules/dashboard/view.js"></script>
+<script src="js/modules/reports/service.js"></script>
+<script src="js/modules/reports/weekly.js"></script>
+<script src="js/modules/reports/view.js"></script>
+<script src="js/modules/notifications/view.js"></script>
+<script src="js/modules/account/view.js"></script>
+<script src="js/modules/audit/view.js"></script>
+<script src="js/modules/admin/view.js"></script>
+<script src="js/modules/admin/catalog.js?v=admin-accordion-2"></script>
+<script src="js/modules/admin/usage.js"></script>
+<script src="js/core/demo.js"></script>
+<script src="js/modules/account/avatar.js"></script>
+<script src="js/modules/home/editor.js"></script>
+<script src="js/modules/home/view.js"></script>
+<script src="js/modules/home/service.js"></script>
+<script src="js/core/jobs.js"></script>
+<script src="js/shell/icons.js"></script>
+<script src="js/shell/navigation.js"></script>
+<script src="js/shell/session.js"></script>
+<script src="js/shared/preview.js"></script>
+<script src="js/shared/drafts.js"></script>
+<script src="js/shared/mentions.js"></script>
+<script src="js/modules/reports/brief.js"></script>
+<script src="js/modules/search/view.js"></script>
+<script src="js/app.js"></script>
+</body></html>

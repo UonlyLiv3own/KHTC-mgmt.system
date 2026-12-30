@@ -1,0 +1,34 @@
+(async()=>{
+ DB=seedDB();ME=DB.users[1];
+ let html='';view=s=>html=s;route=()=>{};
+ const member=DB.users[3],other=DB.users[4];
+ const regular=createTask({title:'Việc thông thường',primary:member.id});
+ const urgent=createTask({title:'Việc khẩn A',primary:member.id,priority:'khan',deadline:new Date(Date.now()-3600000).toISOString()});
+ const late=createTask({title:'Trễ B',primary:member.id,deadline:new Date(Date.now()-86400000).toISOString()});
+ const finished=createTask({title:'Hoàn tất',primary:member.id,deadline:late.deadline});
+ finished.status='hoan_thanh';
+ const waiting=createTask({title:'Đang duyệt',primary:member.id,deadline:late.deadline});
+ waiting.status='cho_duyet';
+ pageDashboard();assert.ok(html.includes('segments')&&html.includes('Tình hình toàn phòng'));
+ pageCalendar();assert.ok(html.includes('dueRow')&&!html.includes('Việc đến hạn hôm nay'));
+ ME=member;assert.equal(inbox().length,1);assert.equal(inbox()[0].kind,'urgent');
+ assert.equal(lateItems().length,2);
+ const box={hidden:true,dataset:{}};
+ document.createElement=()=>({});document.querySelector=q=>q==='#urgentBox'?box:null;
+ globalThis.setTimeout=()=>1;
+ showUrgent();assert.equal(box.hidden,false);assert.ok(box.innerHTML.includes('Việc khẩn A'));
+ ACT.hideUrgent();assert.equal(box.hidden,true);
+ ME=other;assert.equal(inbox().length,0);assert.equal(lateItems().length,0);
+ ME=DB.users[1];notify([member.id,other.id],'Bảng tin · Đọc văn bản','#/home?post=po1','post');
+ ME=member;pageNotifications();assert.ok(html.indexOf('Trễ B')<html.indexOf('Bảng tin ·'));assert.ok(!html.includes(regular.title));
+ pageNotifications({tab:'late'});assert.ok(html.includes('Trễ B')&&!html.includes('Đọc văn bản'));
+ ACT.readn({dataset:{id:inbox().find(n=>n.kind==='post').id}});assert.equal(location.hash,'#/home?post=po1');
+ pageNotifications({tab:'read'});assert.ok(html.includes('Đọc văn bản')&&!html.includes(urgent.title));
+ pageNotifications({tab:'unread'});assert.ok(!html.includes('Đọc văn bản')&&html.includes(urgent.title));
+ ACT.readall();assert.equal(inbox().filter(n=>!n.read).length,0);assert.equal(lateItems().length,2);
+ late.status='hoan_thanh';assert.equal(lateItems().length,1);
+ ME=other;assert.equal(inbox().filter(n=>!n.read).length,1);
+ ME=DB.users[0];pageAdmin({});assert.ok(!html.includes('data-t="audit"'));assert.ok(NAV().some(n=>n[0]==='audit'));
+ assert.ok(editorMarkup({body:'<script>alert(1)</script>'}).includes('&lt;script&gt;'));
+ console.log('OK dashboard, calendar, alerts, unread isolation, late queue, post link, admin and editor markup');
+})()

@@ -1,0 +1,32 @@
+(async()=>{
+ DB=seedDB();ME=DB.users[1];const [admin,ql,pc,a,b]=DB.users;
+ let rendered='';view=h=>rendered=h;
+ const t=createTask({title:'Đối chiếu Rạch Xuyên Tâm',primary:a.id,projectId:DB.projects[0].id,files:['f']});
+ DB.files.f={id:'f',name:'Chứng từ nội bộ.xlsx',size:300,kind:'task',ref:t.id};
+ assert.equal(searchData('doi chieu rach','Công việc').length,1);
+ assert.equal(searchData('chung tu noi bo','Tệp').length,1);
+ assert.equal(mentioned('@KT01 @kt01 @KT02',t).join(','),a.id);
+ mentionAlerts('@KT01, @kt01 và @KT02',t.title,'#/tasks/'+t.id,t);
+ assert.equal(DB.notifications.filter(n=>n.kind==='mention').length,1);
+ assert.equal(mentioned('a@KT02.com',t).length,0);
+ const day=ymd(new Date());
+ const done=createTask({title:'Xong',primary:b.id});done.status='hoan_thanh';done.approvedAt=now();
+ const old=createTask({title:'Cũ',primary:a.id});old.assignedAt='2020-01-01T00:00:00Z';old.deadline=old.assignedAt;
+ const data=meetingData(day,day);assert.equal(data.sections[0][1].length,2);assert.equal(data.done.length,1);assert.equal(data.sections[2][1].length,1);
+ assert.equal(meetingData(day,day,t.projectId,a.id).open.length,1);
+ pageBrief({});assert.ok(rendered.includes('Báo cáo giao ban'));
+ ME=b;assert.equal(fileSource('f'),null);assert.equal(searchData('rach xuyen').length,0);assert.equal(searchData('chung tu noi bo').length,0);
+ await assert.rejects(openFile('f',false));
+ pageBrief();assert.ok(rendered.includes('không có quyền'));
+ ME=a;assert.ok(fileSource('f'));pageSearch({q:'doi chieu'});assert.ok(rendered.includes(t.title));
+ assert.notEqual(draftKey('comment.'+t.id,a.id),draftKey('comment.'+t.id,b.id));
+ const mem=new Map();localStorage.setItem=(k,v)=>mem.set(k,v);localStorage.getItem=k=>mem.get(k);localStorage.removeItem=k=>mem.delete(k);
+ document.createElement=()=>({querySelector:()=>({})});
+ const field={name:'title',value:'',type:'text'},file={type:'file',value:'ignore.pdf'};
+ const root={querySelectorAll:()=>[field,file],querySelector:()=>null,prepend(){},addEventListener(k,v){this[k]=v}};
+ attachDraft(root,'test');field.value='Nháp riêng';root.input();assert.ok(!mem.get(draftKey('test')).includes('ignore.pdf'));
+ field.value='';ME=b;attachDraft(root,'test');assert.equal(field.value,'');
+ ME=a;attachDraft(root,'test');assert.equal(field.value,'Nháp riêng');root.finishDraft();assert.equal(mem.size,0);
+ await assert.rejects(officeSummary(new Blob(['invalid']),'docx'));
+ console.log('OK search scope, preview authorization, mentions, personal drafts and meeting filters');
+})()

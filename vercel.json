@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/workflow",
+      "destination": "/khtc-workflow/public/",
+      "permanent": true
+    },
+    {
+      "source": "/demo",
+      "destination": "/khtc-demo/",
+      "permanent": true
+    }
+  ]
+}

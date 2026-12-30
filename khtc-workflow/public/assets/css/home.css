@@ -1,0 +1,45 @@
+.welcome{background:linear-gradient(115deg,#113957,#136467);border-radius:16px;padding:24px 28px;color:white;margin:0 0 20px;position:relative}
+.welcome small,.news small{font-weight:600;letter-spacing:.05em}
+.welcome h2{margin:8px 0;font-size:25px}
+.welcome p{margin:0;color:#d1e9ed}
+.welcome a{position:absolute;right:24px;top:40%;color:#16425b;background:white}
+.homeGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:22px}
+.newsBar{display:flex;gap:8px;margin-bottom:16px}
+.newsBar input{flex:1;min-width:0}
+.news{margin:0 0 16px;overflow-wrap:anywhere}
+.news h3,.news .copy{margin:12px 0}
+.news .copy{white-space:pre-wrap;line-height:1.65}
+.news summary{cursor:pointer;color:#15517b;padding:10px 0}
+.news details{border-top:1px solid var(--bd);margin-top:10px}
+.news small{color:#126862}
+.quick{display:grid;gap:10px;margin-bottom:18px}
+.quick a{padding:6px 0;border-bottom:1px solid #edf2f5;overflow-wrap:anywhere}
+.notice{padding:14px 18px;background:#e4f4f0;border-left:4px solid #178673;margin:12px 0;border-radius:6px}
+.preview{position:relative}.preview iframe{width:100%;height:60vh;border:0}.preview img{max-width:100%}
+.preview span{position:absolute;top:40%;left:12%;transform:rotate(-24deg);opacity:.4;pointer-events:none;font-size:20px}
+:focus-visible{outline:3px solid #00a79b;outline-offset:2px}
+@media(max-width:900px){
+.homeGrid{grid-template-columns:minmax(0,1fr)}.welcome{padding:18px}.welcome a{position:static;margin-top:12px}
+.top{gap:7px;padding:7px}.side{top:56px}.top .me{font-size:12px;max-width:26vw;overflow-wrap:anywhere}
+.top .brand{font-size:14px}.modal{max-width:96vw}.btns{flex-wrap:wrap}.card{min-width:0;overflow-x:auto}
+}
+
+/* Inline news interactions */
+.news .postMore,.news .socialRow button,.news .socialActions button{background:none;border:0;font:inherit;cursor:pointer;color:#53647b;border-radius:9px;padding:6px 9px}
+.news .postMore{margin-left:auto;letter-spacing:2px}
+.news .socialCount,.news .socialActions,.news .socialRow{display:flex;align-items:center;gap:8px}
+.news .socialCount{justify-content:space-between;color:#667589;font-size:13px;margin:14px 0 8px}
+.news .socialCount i{display:inline-grid;place-items:center;background:#e84162;color:white;width:19px;height:19px;border-radius:50%;font-style:normal}
+.news .socialActions{border-block:1px solid #e4e9ef;padding:4px 0}
+.news .socialActions button{flex:1;display:flex;justify-content:center;gap:8px;align-items:center;font-weight:600;padding:9px 4px}
+.news .socialActions button[aria-pressed=true]{color:var(--pri);background:var(--pri2)}
+.news .socialActions button[aria-pressed=true] svg{fill:currentColor}
+.news :is(.socialActions,.socialRow) svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.news .socialActions button:hover,.news .socialRow button:hover,.news .postMore:hover{background:#edf3fc;color:var(--pri)}
+.news .socialRow{margin-top:12px;align-items:flex-start}
+.news .socialBubble,.news .replyField{flex:1;min-width:0;background:#f1f4f8;border-radius:16px;padding:8px 14px}
+.news .socialBubble time{font-size:12px;color:#667589}
+.news .socialBubble div{white-space:pre-wrap;overflow-wrap:anywhere}
+.news .replyField{position:relative;padding:0;border:1px solid #dce4ef;background:white}
+.news .replyField textarea{display:block;border:0;background:none;resize:none;width:100%;padding:8px 43px 8px 14px;line-height:20px;border-radius:16px}
+.news .replyField button[data-act=replyNews]{position:absolute;right:3px;top:2px;color:var(--pri);display:flex}
